@@ -570,6 +570,18 @@ pub enum Ciphersuite {
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
     MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87 = 0x0022,
+
+    /// ML-KEM768 + X25519 (XWing) | Chacha20Poly1305 | SHA2-256 | ML-DSA65
+    ///
+    /// Not part of [draft-ietf-mls-pq-ciphersuites]. This is the only addition
+    /// of the silent-app fork: the draft has no ciphersuite that combines the
+    /// X-Wing hybrid KEM and ChaCha20Poly1305 with ML-DSA-65. The code point is
+    /// in the private-use range of the MLS ciphersuites registry (RFC 9420,
+    /// Section 17.1), so no registered ciphersuite can take it.
+    ///
+    /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65 = 0xF04E,
 }
 
 impl core::fmt::Display for Ciphersuite {
@@ -714,6 +726,7 @@ impl Ciphersuite {
             Self::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 => (XWingKemDraft6, HkdfSha384, ChaCha20Poly1305, Sha2_384, MLDSA44),
             Self::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65              => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, MLDSA65),
             Self::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87             => (MlKem1024,      HkdfSha384, Aes256Gcm,        Sha2_384, MLDSA87),
+            Self::MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65          => (XWingKemDraft6, HkdfSha256, ChaCha20Poly1305, Sha2_256, MLDSA65),
             // Listed explicitly rather than `_`, so that a ciphersuite missing
             // from both tables is a compile error instead of endless recursion.
             Self::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519
@@ -745,6 +758,7 @@ impl Ciphersuite {
             0x0020 => Self::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44,
             0x0021 => Self::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65,
             0x0022 => Self::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
+            0xF04E => Self::MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65,
             _ => return None,
         })
     }
@@ -846,7 +860,7 @@ mod tests {
 
         // Update when adding a ciphersuite.
         let expected = if cfg!(feature = "draft-ietf-mls-pq-ciphersuites") {
-            20
+            21
         } else {
             7
         };
