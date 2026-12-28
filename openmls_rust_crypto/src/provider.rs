@@ -160,7 +160,8 @@ impl OpenMlsCrypto for RustCrypto {
             | Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
             | Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
             | Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87
-            | Ciphersuite::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519 => Ok(()),
+            | Ciphersuite::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519
+            | Ciphersuite::MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65 => Ok(()),
             // This includes the ML-KEM + P-256/P-384 hybrid ciphersuites, because
             // hpke-rs-rust-crypto does not implement those KEMs.
             _ => Err(CryptoError::UnsupportedCiphersuite),
@@ -191,6 +192,8 @@ impl OpenMlsCrypto for RustCrypto {
             Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             Ciphersuite::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519,
+            #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+            Ciphersuite::MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65,
         ]
     }
 

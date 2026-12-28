@@ -49,12 +49,13 @@ still change as the draft changes.
 | MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65              | 0x0021     | ✓           | ✓       |
 | MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87             | 0x0022     | ✓           | ✓       |
 
-Two more PQ ciphersuites aren't part of the draft:
+Three more PQ ciphersuites aren't part of the draft:
 
 | Ciphersuite                                            | Code point | Rust Crypto | Libcrux |
 | ------------------------------------------------------ | ---------- | ----------- | ------- |
 | MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87             | 0x0906     | ✓           | ✓       |
 | MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519 (legacy) | 0x004D     | ✗           | ✓       |
+| MLS_256_XWING_CHACHA20POLY1305_SHA256_MLDSA65          | 0xF04E     | ✓           | ✓       |
 
 - (1) The RustCrypto HPKE backend does not implement the MLKEM768-P256 and
   MLKEM1024-P384 hybrid KEMs.
